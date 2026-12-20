@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import pandas as pd
 from sqlalchemy import create_engine, Text
@@ -14,63 +13,74 @@ HOST = "localhost"
 PORT = 3306
 DATABASE = "northwind_analaytics"
 
-# Create database if it doesn't exist
-server_url = (
-    f"mysql+pymysql://{USER}:{PASSWORD}"
-    f"@{HOST}:{PORT}/?charset=utf8mb4"
-)
 
-server_engine = create_engine(server_url)
-
-with server_engine.begin() as conn:
-    conn.exec_driver_sql(
-        f"CREATE DATABASE IF NOT EXISTS {DATABASE}"
-        " CHARACTER SET utf8mb4"
+def import_csvs_to_mysql(
+    raw_dir: Path = RAW_DIR,
+    user: str = USER,
+    password: str = PASSWORD,
+    host: str = HOST,
+    port: int = PORT,
+    database: str = DATABASE,
+    if_exists: str = "replace",
+    raise_on_error: bool = False,
+) -> dict[str, int]:
+    """Create the database if needed and import all CSV files into MySQL."""
+    server_url = (
+        f"mysql+pymysql://{user}:{password}"
+        f"@{host}:{port}/?charset=utf8mb4"
     )
 
-server_engine.dispose()
+    server_engine = create_engine(server_url)
+    try:
+        with server_engine.begin() as conn:
+            conn.exec_driver_sql(
+                f"CREATE DATABASE IF NOT EXISTS `{database}`"
+                " CHARACTER SET utf8mb4"
+            )
+    finally:
+        server_engine.dispose()
 
-# Connect to Northwind database
-db_url = (
-    f"mysql+pymysql://{USER}:{PASSWORD}"
-    f"@{HOST}:{PORT}/{DATABASE}?charset=utf8mb4"
-)
+    db_url = (
+        f"mysql+pymysql://{user}:{password}"
+        f"@{host}:{port}/{database}?charset=utf8mb4"
+    )
+    engine = create_engine(db_url)
 
-engine = create_engine(db_url)
+    csv_files = sorted(Path(raw_dir).glob("*.csv"))
+    print(f"Found {len(csv_files)} CSV files")
 
-# Find all CSV files
-csv_files = list(RAW_DIR.glob("*.csv"))
-
-print(f"Found {len(csv_files)} CSV files")
-
-for file in csv_files:
-    table_name = file.stem.lower()
+    imported_counts: dict[str, int] = {}
 
     try:
-        # Read CSV, preserving raw values as strings
-        df = pd.read_csv(
-            file,
-            dtype=str,
-            keep_default_na=False
-        )
+        for file in csv_files:
+            table_name = file.stem.lower()
+            try:
+                df = pd.read_csv(
+                    file,
+                    dtype=str,
+                    keep_default_na=False,
+                )
 
-        # Import CSV into MySQL
-        df.to_sql(
-            name=table_name,
-            con=engine,
-            if_exists="replace",
-            index=False,
-            dtype={col: Text() for col in df.columns}
-        )
+                df.to_sql(
+                    name=table_name,
+                    con=engine,
+                    if_exists=if_exists,
+                    index=False,
+                    dtype={col: Text() for col in df.columns},
+                )
 
-        print(
-            f"SUCCESS: {table_name} "
-            f"({len(df)} rows)"
-        )
+                imported_counts[table_name] = len(df)
+                print(f"SUCCESS: {table_name} ({len(df)} rows)")
+            except Exception as error:
+                print(f"FAILED: {table_name} - {error}")
+                if raise_on_error:
+                    raise
+    finally:
+        engine.dispose()
 
-    except Exception as error:
-        print(f"FAILED: {table_name} - {error}")
+    print("CSV import process completed!")
+    return imported_counts
 
-engine.dispose()
 
-print("CSV import process completed!")
+if __name__ == "__main__":
+    import_csvs_to_mysql()
