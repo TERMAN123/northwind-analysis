@@ -1,0 +1,60 @@
+relationship 85436d6f-0ab0-4802-a069-503e16944299
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dimdate'.FullDate
+	toColumn: LocalDateTable_390b173a-d47c-4335-8692-d55723656383.Date
+
+relationship 67efbf60-6e7a-4b4d-bb27-cd91a30cfd28
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dimemployee'.BirthDate
+	toColumn: LocalDateTable_72113e3c-b56b-4bf4-b429-01e491198363.Date
+
+relationship dfa37d70-dcd6-44ce-9278-b19987902547
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dimemployee'.HireDate
+	toColumn: LocalDateTable_84e18966-cbc0-4e9f-b4dd-974ccf1b8b9a.Date
+
+relationship af364722-7dc8-4abb-8e54-279a98925e3d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh factsales'.RequiredDate
+	toColumn: LocalDateTable_20815ee3-3382-47dd-93eb-060177d53b63.Date
+
+relationship 3ddd4ea8-a85a-479c-aab2-40696cbba0e9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh factsales'.ShippedDate
+	toColumn: LocalDateTable_f388fb05-1527-47fb-85c5-840b0201747b.Date
+
+relationship 4f29628a-150e-4f52-ba6a-75a7412065bd
+	fromColumn: 'dwh factsales'.CustomerSK
+	toColumn: 'dwh dimcustomer'.CustomerSK
+
+	annotation PBI_IsFromSource = FS
+
+relationship d3687faa-8be5-4a2e-b0b8-58a65f914dda
+	fromColumn: 'dwh factsales'.DateSK
+	toColumn: 'dwh dimdate'.DateSK
+
+	annotation PBI_IsFromSource = FS
+
+relationship 31d2f352-1cb0-4866-917f-f4596bc5c065
+	fromColumn: 'dwh factsales'.EmployeeSK
+	toColumn: 'dwh dimemployee'.EmployeeSK
+
+	annotation PBI_IsFromSource = FS
+
+relationship 56e89877-fb92-4c3b-843b-62d079ecb34f
+	fromColumn: 'dwh factsales'.ProductSK
+	toColumn: 'dwh dimproduct'.ProductSK
+
+	annotation PBI_IsFromSource = FS
+
+relationship f4875c92-45b9-46fe-8b49-2aed4c1c8f57
+	fromColumn: 'dwh factsales'.ShipperSK
+	toColumn: 'dwh dimshipper'.ShipperSK
+
+	annotation PBI_IsFromSource = FS
+
+relationship aa176ff4-3920-4ee7-a4b8-bb2d9b3017d0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh dimdate'.Month
+	toColumn: LocalDateTable_a4b75148-956c-4d27-b97d-1594b549ffef.Date
+

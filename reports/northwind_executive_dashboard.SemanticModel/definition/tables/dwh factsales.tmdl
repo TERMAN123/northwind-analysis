@@ -1,0 +1,327 @@
+table 'dwh factsales'
+	lineageTag: ee0525f5-7a43-4ca0-83ff-732dd9321857
+
+	measure TotalGrossSales =
+			
+			SUM('dwh factsales'[GrossSales])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1c648653-bfa4-4e09-8092-db4a763164ea
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure TotalDiscount =
+			
+			SUM('dwh factsales'[DiscountAmount])
+		lineageTag: d466b1df-3cb6-4e78-ad9a-a65413e0597c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalNetSales =
+			
+			SUM('dwh factsales'[NetSales])
+		lineageTag: 0726b241-1688-4b2c-b69e-dbd0e73f9fb6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalQuantity =
+			
+			SUM('dwh factsales'[Quantity])
+		formatString: 0
+		lineageTag: 9f0ae9cb-05db-4f43-a749-f210416f392e
+
+	measure TotalOrders =
+			
+			DISTINCTCOUNT('dwh factsales'[OrderID])
+		formatString: 0
+		lineageTag: d6c89943-d2ee-44bb-9497-04d0b0b90ab3
+
+	measure TotalSales =
+			
+			SUMX(
+			    'dwh factsales',
+			    RELATED('dwh dimproduct'[UnitPrice]) * 'dwh factsales'[Quantity] * (1 - 'dwh factsales'[Discount])
+			)
+		lineageTag: 4e95711c-9dd0-4efc-8282-046b9eb98327
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PrevMonthSales =
+			
+			CALCULATE(
+			    [TotalSales],
+			    DATEADD('dwh dimdate'[FullDate], -1, MONTH)
+			)
+		lineageTag: 21a8636b-2f32-4acb-8eb8-baf0c5029e00
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MoMSalesGrowth% =
+			
+			DIVIDE(
+			    [TotalSales] - [PrevMonthSales],
+			    [PrevMonthSales],
+			    0
+			)
+		lineageTag: 43584f13-2629-48ee-8318-1390427b1132
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Shipping Days' =
+			
+			AVERAGEX(
+			    VALUES('dwh factsales'[OrderID]),
+			    CALCULATE(
+			        MAX('dwh factsales'[ShippingDays])
+			    )
+			)
+		lineageTag: c794028b-5afa-438f-8196-ab2a8e5f8acc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AvgShippingDays = AVERAGE('dwh factsales'[ShippingDays])
+		lineageTag: efbdb791-3245-433a-8db5-8e0463584d93
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On-Time Delivery %' = ```
+			
+			VAR ShippedOrders = 
+			    CALCULATE(
+			        DISTINCTCOUNT('dwh factsales'[OrderID]),
+			        NOT(ISBLANK('dwh factsales'[ShippedDate]))
+			    )
+			VAR OnTimeOrders = 
+			    CALCULATE(
+			        DISTINCTCOUNT('dwh factsales'[OrderID]),
+			        NOT(ISBLANK('dwh factsales'[ShippedDate])),
+			        'dwh factsales'[ShippedDate] <= 'dwh factsales'[RequiredDate]
+			    )
+			RETURN
+			    DIVIDE(OnTimeOrders, ShippedOrders, 0)
+			```
+		lineageTag: 22f56002-a21e-46f4-b05e-139eca39d593
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesSK
+		dataType: int64
+		formatString: 0
+		lineageTag: 6897587c-0c81-4307-85e4-2641e202a616
+		summarizeBy: sum
+		sourceColumn: SalesSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderID
+		dataType: string
+		lineageTag: a06bfb16-5b6d-4c90-8e7f-07416525684a
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: string
+		lineageTag: e492dca7-447f-4919-8f7a-155cf2894622
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerSK
+		dataType: int64
+		formatString: 0
+		lineageTag: 49872ff7-ae1b-40ee-a4e2-ce909c92cd70
+		summarizeBy: none
+		sourceColumn: CustomerSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSK
+		dataType: int64
+		formatString: 0
+		lineageTag: e2a2e67f-8c06-4562-b300-109796982331
+		summarizeBy: none
+		sourceColumn: ProductSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeSK
+		dataType: int64
+		formatString: 0
+		lineageTag: b1bdf933-7ed2-4327-a214-c835fc21fafc
+		summarizeBy: none
+		sourceColumn: EmployeeSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipperSK
+		dataType: int64
+		formatString: 0
+		lineageTag: b040ef63-88eb-4b1c-bfa9-1a6ef8739d8a
+		summarizeBy: none
+		sourceColumn: ShipperSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateSK
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cfb3b64-3f21-4dcc-bded-37368878a15a
+		summarizeBy: none
+		sourceColumn: DateSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: ea98adc9-bf21-4214-917b-76a011a13747
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: e94d9302-cf73-46f7-8e3d-49a18c2bd8be
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: double
+		lineageTag: b4401fa4-ab5a-4394-95ad-036b45239ffd
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossSales
+		dataType: double
+		lineageTag: 4032c086-fc11-4315-b7d6-286e53144ea3
+		summarizeBy: sum
+		sourceColumn: GrossSales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscountAmount
+		dataType: double
+		lineageTag: 2ff4dd29-f12d-4065-906a-423dd3689a63
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NetSales
+		dataType: double
+		lineageTag: ee0ca39a-5283-49d8-bbca-f11538cdfa93
+		summarizeBy: sum
+		sourceColumn: NetSales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RequiredDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d27bbc22-1e6b-4c35-a8f0-570e966ee3d5
+		summarizeBy: none
+		sourceColumn: RequiredDate
+
+		variation Variation
+			isDefault
+			relationship: af364722-7dc8-4abb-8e54-279a98925e3d
+			defaultHierarchy: LocalDateTable_20815ee3-3382-47dd-93eb-060177d53b63.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ShippedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a84ed71c-0ecc-498e-80a0-3f78ac5eed32
+		summarizeBy: none
+		sourceColumn: ShippedDate
+
+		variation Variation
+			isDefault
+			relationship: 3ddd4ea8-a85a-479c-aab2-40696cbba0e9
+			defaultHierarchy: LocalDateTable_f388fb05-1527-47fb-85c5-840b0201747b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ShippingDays
+		dataType: int64
+		formatString: 0
+		lineageTag: ad51460b-8bb0-4d3d-9f27-5a6da5b2286c
+		summarizeBy: sum
+		sourceColumn: ShippingDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipCity
+		dataType: string
+		lineageTag: 15664636-54c0-4314-825d-8e5a61975304
+		summarizeBy: none
+		sourceColumn: ShipCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipCountry
+		dataType: string
+		lineageTag: e76815fc-3242-47fd-906f-521bbdfc909f
+		summarizeBy: none
+		sourceColumn: ShipCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountCategory =
+			
+			SWITCH(
+			    TRUE(),
+			    'dwh factsales'[Discount] = 0, "No Discount (0%)",
+			    'dwh factsales'[Discount] <= 0.10, "Low (1%–10%)",
+			    'dwh factsales'[Discount] <= 0.20, "Medium (11%–20%)",
+			    "High (>20%)"
+			)
+		lineageTag: 51daa38d-8bd8-4ee4-8c26-469833b53ca9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column
+		type: calculated
+		lineageTag: 91c55aab-d3fd-4f98-a932-51bb5417af12
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	partition 'dwh factsales' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "dwh", [ReturnSingleDatabase=true]),
+				    dwh_factsales = Source{[Schema="dwh",Item="factsales"]}[Data]
+				in
+				    dwh_factsales
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

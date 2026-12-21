@@ -1,0 +1,111 @@
+table 'dwh dimcustomer'
+	lineageTag: e2eab7b5-67d8-4164-8939-99d1589cd6dd
+
+	column CustomerSK
+		dataType: int64
+		formatString: 0
+		lineageTag: 405e85eb-9780-48b2-a615-1163eeaf74d2
+		summarizeBy: none
+		sourceColumn: CustomerSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: string
+		lineageTag: cb08c073-7b3a-41ba-8f30-917e313b1f03
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyName
+		dataType: string
+		lineageTag: 164d4b0b-14c8-4eff-af35-cd6be59d1850
+		summarizeBy: none
+		sourceColumn: CompanyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContactName
+		dataType: string
+		lineageTag: 07dfaaf1-82f6-4320-bcd1-9d838ef90c49
+		summarizeBy: none
+		sourceColumn: ContactName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContactTitle
+		dataType: string
+		lineageTag: 0928eb9f-5a11-48b3-87c8-7f0b1e996d31
+		summarizeBy: none
+		sourceColumn: ContactTitle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: 02c07945-6da8-4d8a-80c4-d566095c2c5a
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 49b2eb0a-de03-49ca-a923-5c1ecd9d6386
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: c50a8308-30c3-4f23-af34-4f4d876698fe
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalCode
+		dataType: string
+		lineageTag: f3dab86e-f674-4eef-9b95-0ddfafcf8098
+		summarizeBy: none
+		sourceColumn: PostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: afefbfc6-5de5-4f59-974a-42a43fc2a04b
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		lineageTag: 9121fe8e-d2c5-4945-9421-980f3b8bae7e
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fax
+		dataType: string
+		lineageTag: 3bdf308d-72e9-4cde-b901-2cbcdcb48dba
+		summarizeBy: none
+		sourceColumn: Fax
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dimcustomer' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "dwh", [ReturnSingleDatabase=true]),
+				    dwh_dimcustomer = Source{[Schema="dwh",Item="dimcustomer"]}[Data]
+				in
+				    dwh_dimcustomer
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,47 @@
+table 'dwh dimshipper'
+	lineageTag: a35e5a4a-9f36-44cf-a2fd-1c75a9c6f2e6
+
+	column ShipperSK
+		dataType: int64
+		formatString: 0
+		lineageTag: 56bbe2c8-0ae6-43f8-9f05-fed550290abc
+		summarizeBy: none
+		sourceColumn: ShipperSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipperID
+		dataType: string
+		lineageTag: ccfe07de-aed4-4afe-96af-b1eb2f18097f
+		summarizeBy: none
+		sourceColumn: ShipperID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyName
+		dataType: string
+		lineageTag: 8a918d14-4397-442c-9472-7a6efa797822
+		summarizeBy: none
+		sourceColumn: CompanyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		lineageTag: f5276711-b716-4295-abc4-943da315b832
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dimshipper' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "dwh", [ReturnSingleDatabase=true]),
+				    dwh_dimshipper = Source{[Schema="dwh",Item="dimshipper"]}[Data]
+				in
+				    dwh_dimshipper
+
+	annotation PBI_ResultType = Table
+

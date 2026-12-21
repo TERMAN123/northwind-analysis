@@ -1,0 +1,109 @@
+table 'dwh dimproduct'
+	lineageTag: 75004c4d-4e91-4381-b178-abc668d20ac7
+
+	column ProductSK
+		dataType: int64
+		formatString: 0
+		lineageTag: 772186c6-09e0-4750-8100-dbedf1fed813
+		summarizeBy: none
+		sourceColumn: ProductSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: string
+		lineageTag: e1efb7e7-14e8-49ba-ae08-c201bfc7ab00
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 738817fa-6c56-42e7-bc22-2d4e189b5da0
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierID
+		dataType: string
+		lineageTag: 504af72c-48b7-42bc-94af-b1f61e11d2c6
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryID
+		dataType: string
+		lineageTag: 2d3ab86f-8066-468e-9efd-905eb7b6a3a0
+		summarizeBy: none
+		sourceColumn: CategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuantityPerUnit
+		dataType: string
+		lineageTag: c075b2c0-98bb-4415-8ee6-c32cceeb2375
+		summarizeBy: none
+		sourceColumn: QuantityPerUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 3e760957-fc16-42b7-b01a-dc88e6b5a37b
+		summarizeBy: none
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitsInStock
+		dataType: int64
+		formatString: 0
+		lineageTag: 96c0d5a3-f9a0-4f9f-b08c-924106d7100f
+		summarizeBy: none
+		sourceColumn: UnitsInStock
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitsOnOrder
+		dataType: int64
+		formatString: 0
+		lineageTag: 01c12301-6b05-4cd2-bf2e-288ffea8007d
+		summarizeBy: none
+		sourceColumn: UnitsOnOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReorderLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b7585b5-8483-434d-92af-f887f78983b5
+		summarizeBy: none
+		sourceColumn: ReorderLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discontinued
+		dataType: int64
+		formatString: 0
+		lineageTag: 68acd422-dd23-48a9-b64d-f2616b43b597
+		summarizeBy: none
+		sourceColumn: Discontinued
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dimproduct' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "dwh", [ReturnSingleDatabase=true]),
+				    dwh_dimproduct = Source{[Schema="dwh",Item="dimproduct"]}[Data]
+				in
+				    dwh_dimproduct
+
+	annotation PBI_ResultType = Table
+

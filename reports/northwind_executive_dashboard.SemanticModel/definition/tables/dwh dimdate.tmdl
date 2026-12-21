@@ -1,0 +1,130 @@
+table 'dwh dimdate'
+	lineageTag: 1c0eb1bc-4d53-4457-afa8-2523c4162454
+
+	column DateSK
+		dataType: int64
+		formatString: 0
+		lineageTag: 9842cd78-0b92-4e2d-a945-3bd7f9d6af60
+		summarizeBy: none
+		sourceColumn: DateSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 422b5a5e-e479-4c67-9c8a-ca7d41391cdb
+		summarizeBy: none
+		sourceColumn: FullDate
+
+		variation Variation
+			isDefault
+			relationship: 85436d6f-0ab0-4802-a069-503e16944299
+			defaultHierarchy: LocalDateTable_390b173a-d47c-4335-8692-d55723656383.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: b1ca759c-0424-4136-836c-9ae899de7ab2
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		dataType: string
+		lineageTag: f41ea2b6-b782-41a5-a60a-2063f9abc06b
+		summarizeBy: none
+		sourceColumn: DayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 155a4fea-4805-4f1b-8382-f67a5f64f303
+		summarizeBy: none
+		sourceColumn: Month
+
+		variation Variation
+			isDefault
+			relationship: aa176ff4-3920-4ee7-a4b8-bb2d9b3017d0
+			defaultHierarchy: LocalDateTable_a4b75148-956c-4d27-b97d-1594b549ffef.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MonthName
+		dataType: string
+		lineageTag: b06db705-2574-49bb-b391-1eec99b3209f
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 87725513-751e-4972-a52c-86b96ab36595
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 236c540d-2b95-4842-b348-211358ef47d4
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 6141392f-cd0c-4366-a4a0-c2dcde986162
+		summarizeBy: sum
+		sourceColumn: WeekOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e5965c00-4041-4fc8-80e2-663fc1736e76
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth =
+			
+			FORMAT('dwh dimdate'[FullDate], "YYYY-MM")
+		lineageTag: a04f844d-19af-4977-a5f4-c8787a802cfc
+		summarizeBy: none
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dimdate' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "dwh", [ReturnSingleDatabase=true]),
+				    dwh_dimdate = Source{[Schema="dwh",Item="dimdate"]}[Data]
+				in
+				    dwh_dimdate
+
+	annotation PBI_ResultType = Table
+

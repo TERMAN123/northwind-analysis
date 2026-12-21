@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 220.48552926117111,
+            "y": 656.09604286492
+          },
+          "nodeIndex": "dwh dimcustomer",
+          "nodeLineageTag": "e2eab7b5-67d8-4164-8939-99d1589cd6dd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 722.32320620829944,
+            "y": 534.20300192552293
+          },
+          "nodeIndex": "dwh dimdate",
+          "nodeLineageTag": "1c0eb1bc-4d53-4457-afa8-2523c4162454",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 190.64933611024321
+          },
+          "nodeIndex": "dwh dimemployee",
+          "nodeLineageTag": "392df231-38b4-410a-89c0-444786a65af4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 294.39505475630381,
+            "y": 0
+          },
+          "nodeIndex": "dwh dimproduct",
+          "nodeLineageTag": "75004c4d-4e91-4381-b178-abc668d20ac7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 732.64347721164529,
+            "y": 140.72829778484581
+          },
+          "nodeIndex": "dwh dimshipper",
+          "nodeLineageTag": "a35e5a4a-9f36-44cf-a2fd-1c75a9c6f2e6",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 435.40562812778785,
+            "y": 302.38328911786095
+          },
+          "nodeIndex": "dwh factsales",
+          "nodeLineageTag": "ee0525f5-7a43-4ca0-83ff-732dd9321857",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 966.64347721164529,
+            "y": 402.04802143246
+          },
+          "nodeIndex": "Parameter",
+          "nodeLineageTag": "6c37df23-2442-4c87-bd83-e6a90c9b8d38",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 63.287087723234038,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,167 @@
+table 'dwh dimemployee'
+	lineageTag: 392df231-38b4-410a-89c0-444786a65af4
+
+	column EmployeeSK
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c9a7f3c-6871-4471-87d3-eb986d881a61
+		summarizeBy: none
+		sourceColumn: EmployeeSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: string
+		lineageTag: 6827edca-0c61-451d-88ca-2b850fd4bf67
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		lineageTag: e7c2c9a2-e435-434f-b20f-4a09f24f5b18
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		lineageTag: 1d5f6dec-e61d-4872-aa20-d1ad4dbf133a
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: db3e5870-3994-475b-b44a-b5995671710f
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column TitleOfCourtesy
+		dataType: string
+		lineageTag: 1ab70eea-37e2-4180-9c5b-ba5d59202bea
+		summarizeBy: none
+		sourceColumn: TitleOfCourtesy
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 28cf3e5b-2cb4-4f32-b79e-d92b55d9a3ed
+		summarizeBy: none
+		sourceColumn: BirthDate
+
+		variation Variation
+			isDefault
+			relationship: 67efbf60-6e7a-4b4d-bb27-cd91a30cfd28
+			defaultHierarchy: LocalDateTable_72113e3c-b56b-4bf4-b429-01e491198363.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column HireDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 45c08bc0-67d8-4995-900e-80b21f450cb4
+		summarizeBy: none
+		sourceColumn: HireDate
+
+		variation Variation
+			isDefault
+			relationship: dfa37d70-dcd6-44ce-9278-b19987902547
+			defaultHierarchy: LocalDateTable_84e18966-cbc0-4e9f-b4dd-974ccf1b8b9a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Address
+		dataType: string
+		lineageTag: 95eb514a-f253-44e8-a576-52b41accd675
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 1506a967-5ea0-4403-aac4-71c840c952c4
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: be819d92-f94e-4b28-987b-793de87f8f65
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalCode
+		dataType: string
+		lineageTag: 9e36c513-35cc-4a65-934e-8a606b9822d5
+		summarizeBy: none
+		sourceColumn: PostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 01aac4d3-3d89-4a68-9386-0b2eaf72d034
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomePhone
+		dataType: string
+		lineageTag: c5e0191f-36e0-4614-b03e-0dd5f2b15f63
+		summarizeBy: none
+		sourceColumn: HomePhone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Extension
+		dataType: string
+		lineageTag: 951e56f4-066f-4026-9c68-dbde0447080a
+		summarizeBy: none
+		sourceColumn: Extension
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReportsTo
+		dataType: string
+		lineageTag: 2de6846f-a46b-4fc6-ba89-601472cbb7c2
+		summarizeBy: none
+		sourceColumn: ReportsTo
+
+		annotation SummarizationSetBy = Automatic
+
+	column PhotoPath
+		dataType: string
+		lineageTag: 6ba3eebe-0bc9-47a8-88f2-49bdb7f0d9cc
+		summarizeBy: none
+		sourceColumn: PhotoPath
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dimemployee' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "dwh", [ReturnSingleDatabase=true]),
+				    dwh_dimemployee = Source{[Schema="dwh",Item="dimemployee"]}[Data]
+				in
+				    dwh_dimemployee
+
+	annotation PBI_ResultType = Table
+

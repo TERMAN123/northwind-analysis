@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dwh dimcustomer","dwh dimdate","dwh dimemployee","dwh dimproduct","dwh dimshipper","dwh factsales"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'dwh dimcustomer'
+ref table 'dwh dimdate'
+ref table DateTableTemplate_060ede50-8d8a-4794-ad4c-fa329e3b9cba
+ref table LocalDateTable_390b173a-d47c-4335-8692-d55723656383
+ref table 'dwh dimemployee'
+ref table LocalDateTable_72113e3c-b56b-4bf4-b429-01e491198363
+ref table LocalDateTable_84e18966-cbc0-4e9f-b4dd-974ccf1b8b9a
+ref table 'dwh dimproduct'
+ref table 'dwh dimshipper'
+ref table 'dwh factsales'
+ref table LocalDateTable_20815ee3-3382-47dd-93eb-060177d53b63
+ref table LocalDateTable_f388fb05-1527-47fb-85c5-840b0201747b
+ref table LocalDateTable_a4b75148-956c-4d27-b97d-1594b549ffef
+ref table Parameter
+
+ref cultureInfo en-US
+
