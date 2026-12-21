@@ -44,4 +44,4 @@ Implements a Star Schema with one central fact table and five dimension tables:
 ## Power BI
 
 - **Report & Project:** `reports/northwind_executive_dashboard.pbix` and `reports/northwind_executive_dashboard.pbip` (with `.Report` and `.SemanticModel` folders).
-- **Theme:** `reports/custom_theme_northwind_dashboard.json`.
+- **Theme:** `reports/custom_theme_northwind_dashboard-v2.json`.
